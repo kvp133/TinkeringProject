@@ -1,0 +1,113 @@
+﻿### Test API Authentication với ApiResponse
+
+### 1. Đăng ký user mới
+POST https://localhost:7000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "Password123",
+  "confirmPassword": "Password123",
+  "firstName": "Test",
+  "lastName": "User",
+  "phoneNumber": "0123456789",
+  "address": "123 Test St",
+  "govID": "123456789",
+  "religion": "Buddhism",
+  "sex": "Male",
+  "tax": "123456789"
+}
+
+### Expected Response Format:
+### {
+###   "isSuccess": true,
+###   "message": "Đăng ký thành công",
+###   "data": {
+###     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+###     "refreshToken": "refresh-token-string",
+###     "expiration": "2024-01-01T12:00:00Z",
+###     "user": {
+###       "id": "user-id",
+###       "email": "test@example.com",
+###       "firstName": "Test",
+###       "lastName": "User",
+###       "roles": ["User"],
+###       "permissions": ["UserRead"]
+###     }
+###   },
+###   "errors": [],
+###   "statusCode": 200,
+###   "timestamp": "2024-01-01T12:00:00Z"
+### }
+
+### 2. Đăng nhập với user vừa tạo
+POST https://localhost:7000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "Password123"
+}
+
+### 3. Đăng nhập với admin account
+POST https://localhost:7000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@sep490.com",
+  "password": "Admin@123"
+}
+
+### 4. Lấy thông tin profile (thay {token} bằng token từ response đăng nhập)
+GET https://localhost:7000/api/user/profile
+Authorization: Bearer {token}
+
+### Expected Response Format:
+### {
+###   "isSuccess": true,
+###   "message": "Profile retrieved successfully",
+###   "data": {
+###     "userId": "user-id",
+###     "email": "test@example.com",
+###     "firstName": "Test",
+###     "lastName": "User",
+###     "roles": ["User"],
+###     "permissions": ["UserRead"]
+###   },
+###   "errors": [],
+###   "statusCode": 200,
+###   "timestamp": "2024-01-01T12:00:00Z"
+### }
+
+### 5. Test endpoint công khai
+GET https://localhost:7000/api/user/public
+
+### 6. Test endpoint admin-only (thay {token} bằng admin token)
+GET https://localhost:7000/api/user/admin-only
+Authorization: Bearer {token}
+
+### 7. Test endpoint user-management (thay {token} bằng admin token)
+GET https://localhost:7000/api/user/user-management
+Authorization: Bearer {token}
+
+### 8. Làm mới token (thay {refreshToken} bằng refresh token từ response đăng nhập)
+POST https://localhost:7000/api/auth/refresh-token
+Content-Type: application/json
+
+{
+  "refreshToken": "{refreshToken}"
+}
+
+### 9. Đăng xuất (thay {token} bằng token hiện tại)
+POST https://localhost:7000/api/auth/logout
+Authorization: Bearer {token}
+
+### Expected Response Format:
+### {
+###   "isSuccess": true,
+###   "message": "Đăng xuất thành công",
+###   "data": null,
+###   "errors": [],
+###   "statusCode": 200,
+###   "timestamp": "2024-01-01T12:00:00Z"
+### }

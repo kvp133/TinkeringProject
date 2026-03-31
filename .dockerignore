@@ -1,0 +1,29 @@
+# Build outputs
+bin/
+obj/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Git
+.git/
+.gitignore
+
+# Misc
+*.log
+TestResults/
+coverage/
+node_modules/
+wwwroot/lib/
+
+# Local configs/secrets (do not copy to image)
+**/appsettings.*.local.json
+**/appsettings.Development.json
+.env
+.env.*
+
+

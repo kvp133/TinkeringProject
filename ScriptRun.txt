@@ -1,0 +1,2 @@
+dotnet ef migrations add CapstoneProject2025 --project ../SEP490.G36.Infrastructure --startup-project ../SEP490.G36.WebAPI --context ApplicationContextDB
+dotnet ef database update --project ../SEP490.G36.Infrastructure --startup-project ../SEP490.G36.WebAPI --context ApplicationContextDB

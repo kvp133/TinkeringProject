@@ -1,0 +1,97 @@
+# --- OS & general ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# --- IDE / Editors ---
+.idea/
+.vscode/
+.vs/
+*.code-workspace
+
+# Rider/ReSharper/NCrunch
+_ReSharper*/
+*.DotSettings.user
+*.ncrunch*
+
+# Visual Studio user files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+
+# --- Build outputs ---
+bin/
+obj/
+[Bb]uild/
+[Rr]elease/
+[Dd]ebug/
+out/
+publish/
+
+# .NET
+*.dbmdl
+*.jfm
+*.opendb
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+**/packages/*
+!**/packages/build/
+*.nuget.props
+*.nuget.targets
+
+# Logs & diagnostics
+*.log
+logs/
+TestResult*/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+CoverletOutput*/
+
+# Cache
+*.cache
+.cache/
+
+# Secrets / certificates
+*.pfx
+*.p12
+*.cer
+*.key
+.env
+.env.*
+
+# Databases
+*.mdf
+*.ldf
+*.sqlite
+*.sqlite3
+*.db
+
+# Frontend (if any)
+node_modules/
+wwwroot/lib/
+
+# EF Core (keep migrations, ignore design caches)
+obj/Debug/net*/refint/**
+obj/**/project.assets.json
+obj/**/project.nuget.cache
+
+# App settings (keep base, ignore local/dev-specific)
+appsettings.*.local.json
+appsettings.Development.json
+*.secrets.json
+
+# Temporary
+*.tmp
+*.tmp.*
+~$*
+
+
